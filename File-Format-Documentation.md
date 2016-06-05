@@ -16,7 +16,8 @@ The rest of the file contains all of the files data.
 | ------------- | -------------- |
 | 4 bytes | The size of the header. |
 | 4 bytes | The offset of where the extra data starts. |
-The next 4 bytes always seem to be -1 and the remainder of the header contains nothing.
+| 4 bytes | Always seems to be -1 |
+The remainder of the header seems to always contain nothing.
 
 ### Intermediate Data:
 This seems to be a double comma separated list starting at the end of the header that includes the filenames of every file that is contained in this file, the filename includes a trailing period. This always seems to start with "GXT,conv1," at the start of the list, I'm not sure what this is referencing. The end of this data segment is indicated by two 0 bytes (30H 30H).
