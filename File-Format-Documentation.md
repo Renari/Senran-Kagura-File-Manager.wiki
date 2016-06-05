@@ -15,7 +15,7 @@ The rest of the file contains all of the files data.
 | size | description |
 | ------------- | -------------- |
 | 4 bytes | The size of the header. |
-| 4 bytes array | The offset of where the extra data segments start. |
+| 4 byte array | The offset of where the extra data segments start. |
 | 4 bytes | Always seems to be -1 |
 The remainder of the header seems to always contain nothing.
 
@@ -26,7 +26,7 @@ This seems to be a double comma separated list starting at the end of the header
 | size | description |
 | ------------- | -------------- |
 | 4 bytes | The size of the extra data segment. |
-| 4 bytes | The number of files in this cat file. |
+| 4 bytes | The number of files in this data segment. |
 | 4 bytes | The size of this file starting from the previous 4 bytes. <br> *This is kind-of odd but seems to match up in the files I tested. |
 | 4 byte array | Reads until the end of the extra data segment, contains the offsets<br>of where every file starts contained within this file starting at the end<br>of the extra data segment. |
 
