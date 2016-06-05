@@ -1,0 +1,33 @@
+## GXT
+### Header:
+| size | description |
+| ------------- | -------------- |
+| 4 bytes       | The size of the header. |
+| 4 bytes       | The number of files in this gxt file. |
+| 4 bytes       | The total size of this file. |
+| 4 byte array  | Reads until end of header, contains all of the offsets where<br>the files start, starting from the end of the header. |
+
+### Data:
+The rest of the file contains all of the files data.
+
+## CAT (Texture)
+### Header:
+| size | description |
+| ------------- | -------------- |
+| 4 bytes | The size of the header. |
+| 4 bytes | The offset of where the extra data starts. |
+The next 4 bytes always seem to be -1 and the remainder of the header contains nothing.
+
+### Intermediate Data:
+This seems to be a double comma separated list including the filenames including a period of every file contained in this file. This always seems to start with "GXT,conv1," at the start of the list, I'm not sure what this is referencing. The end of this data segment is indicated by two 0 bytes (30H 30H).
+
+### Extra Data:
+| size | description |
+| ------------- | -------------- |
+| 4 bytes | The size of the extra data segment. |
+| 4 bytes | The number of files in this cat file. |
+| 4 bytes | The size of this file starting from the previous 4 bytes. <br> *This is kind-of odd but seems to match up in the files I tested. |
+| 4 byte array | Reads until the end of the extra data segment, contains the offsets of where every<br>file starts contained within this file starting at the end of the extra data segment. |
+
+### Data:
+The rest of the file contains all of the files data.
