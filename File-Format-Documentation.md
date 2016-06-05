@@ -15,7 +15,7 @@ The rest of the file contains all of the files data.
 | size | description |
 | ------------- | -------------- |
 | 4 bytes | The size of the header. |
-| 4 bytes | The offset of where the extra data starts. |
+| 4 bytes array | The offset of where the extra data segments start. |
 | 4 bytes | Always seems to be -1 |
 The remainder of the header seems to always contain nothing.
 
